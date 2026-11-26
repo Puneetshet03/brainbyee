@@ -120,6 +120,7 @@ export function LoginPage() {
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setError(null);
+    setUnauthorizedDomainHost(null);
     setLoading(true);
     try {
       if (mode === "login") {
@@ -192,6 +193,7 @@ export function LoginPage() {
 
   const handleDemoAccess = async (demoRole: "admin" | "operator" | "viewer") => {
     setError(null);
+    setUnauthorizedDomainHost(null);
     setLoading(true);
     try {
       const session = await api.demoLogin(demoRole);

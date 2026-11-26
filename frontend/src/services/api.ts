@@ -46,6 +46,9 @@ async function apiFetch<T>(path: string, options?: RequestInit): Promise<T> {
     } catch {
       // keep default message
     }
+    if (res.status === 404 && msg === "Not Found") {
+      msg = `Not Found (404): ${API_BASE || window.location.origin}${path} — ensure the latest OMNIS-X FastAPI backend is running.`;
+    }
     throw new Error(msg);
   }
   return res.json() as Promise<T>;
