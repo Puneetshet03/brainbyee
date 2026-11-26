@@ -342,6 +342,26 @@ export function LoginPage() {
                     <ArrowRight className="h-3 w-3" />
                   </a>
                 )}
+                {unauthorizedDomainHost && unauthorizedDomainHost !== "127.0.0.1" && (
+                  <div className="mt-2 flex flex-wrap items-center gap-2">
+                    <a
+                      href="https://console.firebase.google.com/project/omnis-x-19d78/authentication/settings"
+                      target="_blank"
+                      rel="noreferrer"
+                      className="inline-flex items-center gap-1 rounded-lg bg-[#2563EB] px-3 py-1.5 text-[11px] font-bold text-white hover:bg-blue-700"
+                    >
+                      Open Firebase Authorized Domains
+                      <ArrowRight className="h-3 w-3" />
+                    </a>
+                    <button
+                      type="button"
+                      onClick={() => navigator.clipboard?.writeText(unauthorizedDomainHost)}
+                      className="rounded-lg border border-red-300 bg-white px-2.5 py-1.5 text-[11px] font-semibold text-red-800 hover:bg-red-100"
+                    >
+                      Copy {unauthorizedDomainHost}
+                    </button>
+                  </div>
+                )}
               </div>
             )}
 
